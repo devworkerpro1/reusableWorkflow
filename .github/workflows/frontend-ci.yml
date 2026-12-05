@@ -1,0 +1,14 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  frontend:
+    uses: ./.github/workflows/reusable-validation.yml
+    with:
+      project_name: "Frontend Application"
+      node_version: "24"
