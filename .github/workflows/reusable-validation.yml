@@ -1,0 +1,52 @@
+name: Reusable Validation
+
+on:
+  workflow_call:
+    inputs:
+      project_name:
+        description: "Name of the project"
+        required: true
+        type: string
+
+      node_version:
+        description: "Node.js version"
+        required: false
+        type: string
+        default: "24"
+
+    outputs:
+      validation_status:
+        description: "Validation result"
+        value: ${{ jobs.validate.outputs.status }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    outputs:
+      status: ${{ steps.result.outputs.status }}
+
+    steps:
+      - name: Checkout repository
+        uses: action/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-vesion: ${{ inputs.node_version }}
+
+      - name: Validate project
+        run: node scripts/validate.js
+
+      - name: Set validation output
+        id: result
+        run: eco "status=passed" >>  "$GITHUB_OUTPUT"
+
+      - name: Display project information
+        run: |
+          echo "Project: ${{ inputs.project_name }}"
+          echo "Validation completed"
+
+
+
+          
