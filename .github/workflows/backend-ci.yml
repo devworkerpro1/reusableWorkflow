@@ -1,0 +1,11 @@
+name: Backend CI
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  backend:
+    uses: ./.github/workflows/reusable-validation.yml
+    with:
+      project_name: "Backend API"
+      node_version: "26"
