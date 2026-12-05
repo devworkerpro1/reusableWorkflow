@@ -33,14 +33,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-vesion: ${{ inputs.node_version }}
+          node-version: ${{ inputs.node_version }}
 
       - name: Validate project
         run: node scripts/validate.js
 
       - name: Set validation output
         id: result
-        run: eco "status=passed" >>  "$GITHUB_OUTPUT"
+        run: echo "status=passed" >>  "$GITHUB_OUTPUT"
 
       - name: Display project information
         run: |
